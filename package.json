@@ -18,25 +18,25 @@
     "deploy": "bun run build && wrangler deploy"
   },
   "devDependencies": {
-    "@cloudflare/workers-types": "^5.20261123.1",
+    "@cloudflare/workers-types": "^5.20261202.1",
     "@human-synthesis/norns": "^0.0.20",
     "@human-synthesis/norns-core": "^0.0.12",
     "@human-synthesis/norns-ui": "^0.0.19",
-    "@sveltejs/adapter-cloudflare": "^9",
+    "@sveltejs/adapter-cloudflare": "^9.0.1",
     "@sveltejs/kit": "^3.4.1",
-    "@sveltejs/vite-plugin-svelte": "^7.3.2",
+    "@sveltejs/vite-plugin-svelte": "^7.3.3",
     "@tailwindcss/vite": "^4.3.5",
-    "playwright": "^1.65.1",
-    "svelte": "^5.59.2",
-    "svelte-check": "^4.7.8",
+    "playwright": "^1.65.2",
+    "svelte": "^5.60.0",
+    "svelte-check": "^4.7.9",
     "tailwindcss": "^4.3.5",
-    "vite": "^8.4.0",
-    "wrangler": "^4.167.0"
+    "vite": "^8.4.1",
+    "wrangler": "^4.170.0"
   },
   "packageManager": "bun@1.3.14",
   "dependencies": {
     "@human-synthesis/norns-tron": "^0.0.3",
-    "better-sqlite3": "^12.11.1",
+    "better-sqlite3": "^13.2.0",
     "lodash": "^4.18.1",
     "valibot": "^1.5.0"
   }
