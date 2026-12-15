@@ -7,7 +7,16 @@ features := import.meta.glob './lib/norns/*/server/module.c', { eager: true }
 // serializer: TRON wire format for route() responses, content-negotiated —
 // clients sending `Accept: application/tron` get TRON, everyone else gets
 // plain JSON. Delete the line to serve JSON only.
-app := await boot { features, serializer: tronSerializer() }
+//
+// Not `await boot`: a top-level await here leaves the built Cloudflare Worker
+// unable to start ("Top-level await in module is unsettled"), so each hook
+// waits instead.
+booting := boot { features, serializer: tronSerializer() }
 
-{ handle, handleError } := app
-export { handle, handleError }
+export handle := (input) =>
+	app := await booting
+	app.handle input
+
+export handleError := (input) =>
+	app := await booting
+	app.handleError input
