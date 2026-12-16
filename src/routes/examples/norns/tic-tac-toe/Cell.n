@@ -1,6 +1,6 @@
 button.tt-cell(
 	type="button"
-	onclick!="{onClick}"
+	onclick!="{onclick}"
 	disabled!="{disabled}"
 	class!="{value ? 'tt-cell-' + value.toLowerCase() : ''} {isWinning ? 'tt-cell-winning' : ''}"
 	aria-label!="{value ? 'cell with ' + value : 'empty cell'}"
@@ -9,4 +9,4 @@ button.tt-cell(
 		span.tt-mark {value}
 
 <script>
-	{ value, isWinning = false, disabled = false, onClick } := $props()
+	{ value, isWinning = false, disabled = false, onclick } := $props()

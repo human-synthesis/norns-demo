@@ -4,7 +4,7 @@
 			value!="{value}"
 			isWinning!="{winningLine.includes(idx)}"
 			disabled!="{disabled || !!value || winningLine.length > 0}"
-			onClick!="{() => onCellClick(idx)}"
+			onclick!="{() => onCellClick(idx)}"
 		)
 
 <script>
