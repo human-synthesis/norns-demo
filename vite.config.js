@@ -30,7 +30,7 @@ export default defineConfig({
 		// project code (facades, schemas, services, stores) is always imported
 		// explicitly.
 		nornsAutoImport({
-			components: ui.components
+			presets: [ui]
 		}),
 		tailwindcss(),
 		// SvelteKit 3 takes its config here (svelte.config.js is gone).
@@ -42,7 +42,7 @@ export default defineConfig({
 					...nornsPreprocess(),
 					nornsAutoImport({
 						componentDirs: ['src/lib/components', 'src/routes'],
-						components: ui.components
+						presets: [ui]
 					})
 				],
 				// Cloudflare Workers + D1 (see wrangler.toml). In dev the adapter's
