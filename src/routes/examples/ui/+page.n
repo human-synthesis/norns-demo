@@ -1018,10 +1018,10 @@ section.pt-12.space-y-3
 	toastSticky  := -> toast 'Sticky — close manually.', { duration: 0 }
 
 	dropdownItems := [
-		{ label: 'Edit',      onSelect: -> toast 'Edit clicked' }
-		{ label: 'Duplicate', onSelect: -> toast 'Duplicated' }
+		{ label: 'Edit',      onselect: -> toast 'Edit clicked' }
+		{ label: 'Duplicate', onselect: -> toast 'Duplicated' }
 		{ separator: true }
-		{ label: 'Delete',    onSelect: -> toast 'Deleted', { variant: 'error' } }
+		{ label: 'Delete',    onselect: -> toast 'Deleted', { variant: 'error' } }
 	]
 
 	stepperSteps := [
@@ -1070,12 +1070,12 @@ section.pt-12.space-y-3
 	]
 
 	ctxItems := [
-		{ label: 'Open',      icon: 'lucide:folder-open', onSelect: => toast('Open') }
-		{ label: 'Rename',    icon: 'lucide:pencil',      onSelect: => toast('Rename') }
-		{ label: 'Copy link', icon: 'lucide:link',        onSelect: => toast('Copied link') }
-		{ label: 'Email',     icon: 'lucide:mail',        onSelect: => toast('Emailed') }
+		{ label: 'Open',      icon: 'lucide:folder-open', onselect: => toast('Open') }
+		{ label: 'Rename',    icon: 'lucide:pencil',      onselect: => toast('Rename') }
+		{ label: 'Copy link', icon: 'lucide:link',        onselect: => toast('Copied link') }
+		{ label: 'Email',     icon: 'lucide:mail',        onselect: => toast('Emailed') }
 		{ separator: true }
-		{ label: 'Delete',    icon: 'lucide:trash-2',     onSelect: => toast('Deleted', { variant: 'error' }) }
+		{ label: 'Delete',    icon: 'lucide:trash-2',     onselect: => toast('Deleted', { variant: 'error' }) }
 	]
 
 	hierItems := [
