@@ -11,7 +11,6 @@
     "prepare": "svelte-kit sync || echo ''",
     "check": "norns check",
     "check:svelte": "svelte-kit sync && svelte-check --tsconfig ./jsconfig.json",
-    "icons": "bun node_modules/@human-synthesis/norns-ui/src/tools/icons.mjs src/lib/icons.json src",
     "lint": "norns lint",
     "migrate": "norns migrate",
     "db:migrate": "wrangler d1 migrations apply norns-demo-notes --local",
@@ -20,9 +19,9 @@
   },
   "devDependencies": {
     "@cloudflare/workers-types": "^5.20261210.1",
-    "@human-synthesis/norns": "^0.0.20",
-    "@human-synthesis/norns-core": "^0.0.12",
-    "@human-synthesis/norns-ui": "^0.0.19",
+    "@human-synthesis/norns": "^0.0.21",
+    "@human-synthesis/norns-core": "^0.0.13",
+    "@human-synthesis/norns-ui": "^0.0.20",
     "@sveltejs/adapter-cloudflare": "^9.1.0",
     "@sveltejs/kit": "^3.5.2",
     "@sveltejs/vite-plugin-svelte": "^7.3.3",
@@ -36,7 +35,6 @@
   },
   "packageManager": "bun@1.3.14",
   "dependencies": {
-    "@iconify/svelte": "^5.2.5",
     "@human-synthesis/norns-tron": "^0.0.3",
     "better-sqlite3": "^13.2.0",
     "lodash": "^4.18.1",

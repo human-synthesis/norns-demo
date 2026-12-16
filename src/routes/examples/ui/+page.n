@@ -953,10 +953,7 @@ section.pt-12.space-y-3
 
 <script>
 	import { toast } from '@human-synthesis/norns-ui/toast'
-	import { addCollection } from '@iconify/svelte'
-	import lucideIcons from '@iconify-json/lucide/icons.json'
 
-	addCollection lucideIcons
 
 	teamSmall := [
 		{ name: 'Ada Lovelace' }

@@ -8,6 +8,7 @@ import { nornsConfig } from '@human-synthesis/norns/config';
 import { nornsPreprocess } from '@human-synthesis/norns/preprocess';
 import { nornsCivetPlugin, pugTailwindExtract } from '@human-synthesis/norns/vite';
 import { presetUI } from '@human-synthesis/norns-ui/auto-import';
+import { nornsIcons } from '@human-synthesis/norns-ui/vite';
 
 const ui = presetUI();
 
@@ -16,6 +17,8 @@ const uiVersion = createRequire(import.meta.url)('@human-synthesis/norns-ui/pack
 
 export default defineConfig({
 	plugins: [
+		// Builds in the icons that src names (`icon="lucide:save"`), and only those.
+		nornsIcons(),
 		// Scan .n files for Pug class shorthand and emit a sidecar file
 		// (node_modules/.cache/norns/tailwind-pug-classes.html) that app.css
 		// references via `@source`. Closes Tailwind v4's extractor blind spot on

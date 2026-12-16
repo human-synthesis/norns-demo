@@ -589,10 +589,7 @@ section.relative.border-t.border-border
 
 <script>
 	import { toast } from '@human-synthesis/norns-ui/toast'
-	import { addCollection } from '@iconify/svelte'
-	import lucideIcons from '@iconify-json/lucide/icons.json'
 
-	addCollection lucideIcons
 
 	email .= $state ''
 	annual .= $state true
