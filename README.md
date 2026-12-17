@@ -50,9 +50,8 @@ bun run migrate create <feature>/<name>   # scaffold a new migration file (norns
 ## Deploy
 
 Production is a Cloudflare Worker with static assets and a D1 database, configured in
-`wrangler.toml`. `.github/workflows/deploy.yml` applies migrations and deploys on every push to
-`main`; it needs the `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` repo secrets. To deploy
-by hand with a logged-in wrangler:
+`wrangler.toml`. Deploys are run by hand, with a logged-in
+wrangler:
 
 ```sh
 bun run db:migrate:remote

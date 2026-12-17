@@ -19,7 +19,7 @@ src/
   lib/norns/notes/                   server/{module,repo,service,public}.c + shared/schema.c
   lib/svelte/notes/                  vanilla data layer
 migrations/notes/*.sql               applied with `bun run db:migrate` (local D1 under .wrangler/state/) — not `norns migrate up`
-wrangler.toml                        Worker + D1 binding `DB`; deploy via .github/workflows/deploy.yml or `bun run deploy`
+wrangler.toml                        Worker + D1 binding `DB`; deploy by hand with `bun run deploy`
 ```
 
 Import project code explicitly (`import { notes } from '$lib/norns/notes/server/public'`, `import { play } from './store'`); only framework helpers and components are auto-imported. The vanilla side is covered by `bun run check:svelte`; the Norns side by `bun run lint`, `bun run check` and `bun run build`.
