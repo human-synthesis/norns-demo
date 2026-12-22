@@ -5,10 +5,12 @@ import * as notes from '$lib/svelte/notes/service';
 import { db } from '$lib/svelte/notes/db';
 import { createNoteSchema } from '$lib/svelte/notes/schema';
 
+// norns-allow norns/unwrapped-handler: the plain SvelteKit version, for comparison
 export const load: PageServerLoad = async () => ({
 	notes: await notes.list(db())
 });
 
+// norns-allow norns/unwrapped-handler: the plain SvelteKit version, for comparison
 export const actions: Actions = {
 	create: async ({ request }) => {
 		const data = await request.formData();

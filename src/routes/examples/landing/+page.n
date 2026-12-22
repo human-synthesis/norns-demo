@@ -91,6 +91,7 @@ section.relative.overflow-hidden
 						code src/routes/+page.n
 					Badge(variant="info" size="sm") .n
 				pre.code-window-body.m-0
+					//- norns-allow pug/raw-html: a constant in this file
 					| {@html codeHero}
 
 //- ============================================================
@@ -156,9 +157,9 @@ section.bg-bg-subtle/40.py-24
 				Badge.mb-3(variant="primary" size="sm") Zero ceremony
 				h3.text-2xl.font-bold.mb-2 Auto-imports for everything
 				p.text-base.max-w-md.text-fg-muted
-					| Drop a
+					| Drop a 
 					code .n
-					|  file in
+					|  file in 
 					code src/lib/components/
 					|  and it's auto-imported everywhere. Helpers, stores, schemas — same story.
 				.mt-6.flex.flex-wrap.gap-2.font-mono.text-xs
@@ -207,7 +208,7 @@ section.bg-bg-subtle/40.py-24
 				Badge.mb-3(variant="info" size="sm") Theming
 				h3.text-2xl.font-bold.mb-2 Dark mode for free
 				p.text-base.max-w-md.text-fg-muted
-					| Role-token theme swap on a single
+					| Role-token theme swap on a single 
 					code data-theme
 					|  attribute. No per-component class:dark noise.
 				.mt-6.grid.gap-3.grid-cols-2
@@ -230,7 +231,7 @@ section.bg-bg-subtle/40.py-24
 				Badge.mb-3(variant="primary" size="sm") norns-ui
 				h3.text-2xl.font-bold.mb-2 70+ components, role-token themed
 				p.text-base.max-w-md.mb-6.text-fg-muted
-					| Auto-imported. Override any component by dropping the same filename in your project —
+					| Auto-imported. Override any component by dropping the same filename in your project — 
 					code .n
 					|  shadows the library silently.
 				.flex.flex-wrap.gap-2
@@ -243,7 +244,7 @@ section.bg-bg-subtle/40.py-24
 					Icon(name="lucide:code-2" size="size-5")
 				h3.text-xl.font-bold.mb-2 Civet on top
 				p.text-sm.text-fg-muted
-					| Indented, type-aware. Compiles to standard ESM —
+					| Indented, type-aware. Compiles to standard ESM — 
 					code .= $state 0
 					|  just works with Svelte 5 runes.
 
@@ -264,6 +265,7 @@ section.max-w-6xl.mx-auto.px-6.py-24
 				.flex-1.text-center.text-xs.text-fg-muted
 					code src/routes/notes/+page.n
 			pre.code-window-body.m-0
+				//- norns-allow pug/raw-html: a constant in this file
 				| {@html codeRoute}
 	+snippet('panelServer')
 		.code-window
@@ -274,6 +276,7 @@ section.max-w-6xl.mx-auto.px-6.py-24
 				.flex-1.text-center.text-xs.text-fg-muted
 					code src/routes/notes/+page.server.c
 			pre.code-window-body.m-0
+				//- norns-allow pug/raw-html: a constant in this file
 				| {@html codeServer}
 	+snippet('panelSchema')
 		.code-window
@@ -284,6 +287,7 @@ section.max-w-6xl.mx-auto.px-6.py-24
 				.flex-1.text-center.text-xs.text-fg-muted
 					code src/lib/norns/notes/shared/schema.c
 			pre.code-window-body.m-0
+				//- norns-allow pug/raw-html: a constant in this file
 				| {@html codeSchema}
 	Tabs(bind:value!="{codeTab}" items!="{codeTabs(panelRoute, panelServer, panelSchema)}")
 

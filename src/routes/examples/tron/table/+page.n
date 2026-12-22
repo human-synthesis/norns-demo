@@ -5,11 +5,11 @@ section.animate-in.space-y-3
 	p.max-w-prose.leading-relaxed(class="text-fg-muted")
 		| The page owns paging, sorting and search state (
 		code useList()
-		| ); the server owns the data. Every change becomes
+		| ); the server owns the data. Every change becomes 
 		code GET /api/notes?page&pageSize&sort&dir&q
-		| , validated by
+		| , validated by 
 		code listQuery()
-		| and answered in schema mode — rows as positional arrays tagged
+		|  and answered in schema mode — rows as positional arrays tagged 
 		code #notes.v1
 		| , decoded by the contract the client already imports.
 
@@ -50,13 +50,13 @@ section.pt-10.space-y-2
 	h2.text-lg.font-semibold What to look at
 	ul.list-disc.pl-5.space-y-1.text-sm(class="text-fg-muted")
 		li
-			| Network tab: the response body is
+			| Network tab: the response body is 
 			code #notes.v1
-			| followed by plain JSON with positional rows — no keys repeated per row, no shape declarations.
+			|  followed by plain JSON with positional rows — no keys repeated per row, no shape declarations.
 		li
-			| Sort by a column that is not in
+			| Sort by a column that is not in 
 			code noteSortKeys
-			| and the route answers 400 with a valibot-style issue; try
+			|  and the route answers 400 with a valibot-style issue; try 
 			code /api/notes?sort=password
 			| .
 		li

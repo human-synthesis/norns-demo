@@ -2,6 +2,7 @@ import { notes } from '$lib/norns/notes/server/public'
 import { updateNoteSchema } from '$lib/norns/notes/shared/schema'
 
 export load := page.load
+	public: true
 	handler: async ({ container, params }) =>
 		id := Number params.id
 		note := await notes(container).get id
@@ -10,6 +11,7 @@ export load := page.load
 
 export actions := page.actions
 	update:
+		public: true
 		input: updateNoteSchema
 		run: async ({ input, container, event }) =>
 			id := Number event.params.id
@@ -17,6 +19,7 @@ export actions := page.actions
 			{ saved: true }
 
 	delete:
+		public: true
 		run: async ({ container, event }) =>
 			await notes(container).remove Number(event.params.id)
 			throw redirect 303, '/examples/norns/notes'

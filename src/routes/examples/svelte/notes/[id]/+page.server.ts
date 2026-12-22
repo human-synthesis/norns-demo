@@ -5,6 +5,7 @@ import * as notes from '$lib/svelte/notes/service';
 import { db } from '$lib/svelte/notes/db';
 import { updateNoteSchema } from '$lib/svelte/notes/schema';
 
+// norns-allow norns/unwrapped-handler: the plain SvelteKit version, for comparison
 export const load: PageServerLoad = async ({ params }) => {
 	const id = Number(params.id);
 	const note = await notes.get(db(), id);
@@ -12,6 +13,7 @@ export const load: PageServerLoad = async ({ params }) => {
 	return { note };
 };
 
+// norns-allow norns/unwrapped-handler: the plain SvelteKit version, for comparison
 export const actions: Actions = {
 	update: async ({ request, params }) => {
 		const id = Number(params.id);

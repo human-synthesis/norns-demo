@@ -54,7 +54,9 @@ bunx norns map [feature]     # what each feature offers, every route and who may
 bunx norns ui [Component]    # props and an example
 bunx norns diag <file>       # the JS Civet makes of it; --template for the Svelte markup of a .n
 bunx norns review [commit]   # permissions, routes, SQL and public functions this change touches
-bunx norns verify            # lint, check, tests, build; prints only what fails
+bunx norns new resource|route|feature …   # writes the files in the right shape; `--help` lists the options
+bunx norns security          # policy breaches, risky changes, vulnerable dependencies
+bunx norns verify            # lint, check, tests, build, security; prints only what fails; --changed is the fast round
 ```
 
 **Syntax.** `x := 1` is const, `x .= 1` is let: `$state` you reassign needs `.=`. In Pug: `attr!="{expr}"`, text `{expr}`, `+if('a')` / `+elseif('b')` / `+else`, `+each('rows as row (row.id)')`, `+snippet('name', arg)`, `| {@render name(x)}`, `| {@html x}`. One element per line; a parse error shows on the line after the mistake. `norns lint` explains the other known traps when you hit one.
@@ -68,7 +70,10 @@ bunx norns verify            # lint, check, tests, build; prints only what fails
 - `+page.server.c` actions take `formData`; JSON from `fetch` goes to a `+server.c` route.
 - norns-ui `Tabs` renders only the active panel: fields on the others are not submitted. For a form, toggle `hidden` on your own panels.
 - Bindings and secrets on Cloudflare: `import { env } from 'cloudflare:workers'`. Anything that resolves `db` is bound with `app.bind`, never `single`.
-- There is no `svelte.config.js`: options go flat into `sveltekit(nornsConfig({ … }))` in `vite.config.js`. Keep `server.allowedHosts: true` there.
+- There is no `svelte.config.js`: options go flat into `sveltekit(nornsConfig({ … }))` in `vite.config.js`. Never set `server.allowedHosts: true`: name the proxy's hosts in `NORNS_ALLOWED_HOSTS` (`.env.local`).
+- **Who may use it is part of the definition.** With `boot({ strict: true })` every `route()`, `page.load` and action needs `can: '…'` or `public: true`, or it answers 500 and `norns lint` fails. `public: true` is a decision: do not add it to silence the rule. Rows that belong to a user: `resource(…, { owner: 'user_id' })`, opened with `notes(container, user.id)`.
+- A place that breaks a rule on purpose says why, on the line above: `// norns-allow <rule>: reason` (`//-` in Pug).
+- Sign-in, sign-up and other forms open to everyone take `limit: { max: 5, per: 60 }`. A failed form gets back `values` without passwords, tokens and files.
 - `svelte-check` does not read `.n` or `.c`; `norns check` does.
 - No ORM in apps, Drizzle included: hand-written SQL in `repo.c`, or `resource()`. Why: `resource()` already covers CRUD; SQL stays in one place; the schema has one source, the SQL files `norns migrate` runs; and `and` / `or` / `not` are Civet operators, so `import { and } from 'drizzle-orm'` does not parse. The `norns` drivers still support Drizzle for other projects.
 - No `bcrypt` / `argon2` / `Bun.password` (`node:crypto` scrypt).

@@ -10,6 +10,7 @@ import { notes } from '$lib/norns/notes/server/public'
 // ETag and, on Workers, stores the encoded body in the edge cache so the
 // query and the encoder run once per TTL.
 export GET := route
+	public: true
 	serializer: tronSerializer({ columnar: true })
 	cache: { ttl: 30 }
 	handler: async ({ container }) =>

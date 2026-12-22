@@ -4,9 +4,9 @@ section.animate-in.space-y-3
 		| Agent-facing export
 	p.max-w-prose.leading-relaxed(class="text-fg-muted")
 		code GET /api/notes/export
-		| returns the whole table. Ask for it with
+		|  returns the whole table. Ask for it with 
 		code Accept: application/tron
-		| and the payload becomes self-describing TRON — declarations first, then positional rows — which an LLM tool or any third party can read cold at a fraction of the tokens. The route also caches the encoded body per Accept variant for 60 s.
+		|  and the payload becomes self-describing TRON — declarations first, then positional rows — which an LLM tool or any third party can read cold at a fraction of the tokens. The route also caches the encoded body per Accept variant for 60 s.
 
 section.animate-in-delayed.pt-8.space-y-4
 	.flex.flex-wrap.items-center.gap-3
@@ -17,7 +17,7 @@ section.animate-in-delayed.pt-8.space-y-4
 	+if('error')
 		Banner(variant="danger" icon="lucide:alert-triangle") {error.message}
 	+if('json && tron')
-		.grid.gap-4(class="md:grid-cols-2")
+		.grid.grid-cols-1.gap-4(class="md:grid-cols-2")
 			+each('[json, tron] as r')
 				Card
 					+snippet('header')
@@ -46,19 +46,19 @@ section.pt-10.space-y-3
 		| curl -sI -H 'Accept: application/tron' {origin}/api/notes/export | grep -iE 'etag|cache'
 	ul.list-disc.pl-5.space-y-1.text-sm(class="text-fg-muted")
 		li
-			| The TRON body starts with
+			| The TRON body starts with 
 			code class C0: id,title,body,created_at,updated_at
-			| and
+			|  and 
 			code table C0: $
-			| — enough for a reader that has never seen the contract.
+			|  — enough for a reader that has never seen the contract.
 		li
 			| JSON and TRON are separate cache entries (
 			code Vary: accept
-			| ); a second fetch within a minute answers
+			| ); a second fetch within a minute answers 
 			code x-norns-cache: hit
-			| on a deployed Worker (locally the proxy's Cache API is a no-op), and
+			|  on a deployed Worker (locally the proxy's Cache API is a no-op), and 
 			code If-None-Match
-			| gets a 304 anywhere.
+			|  gets a 304 anywhere.
 		li
 			| Token counts here are a chars ÷ 4 estimate; the measured range on tabular data is 26–61% fewer.
 

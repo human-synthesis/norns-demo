@@ -3,9 +3,9 @@ section.animate-in.space-y-4
 	h1.text-5xl.font-bold.tracking-tight.leading-none
 		| TRON payloads
 	p.text-lg.max-w-prose.leading-relaxed(class="text-fg-muted")
-		| Where lists get big, the page stops carrying them: a
+		| Where lists get big, the page stops carrying them: a 
 		code route()
-		| serves them, content-negotiated between JSON and
+		|  serves them, content-negotiated between JSON and 
 		code application/tron
 		| , and the browser (or an agent) pulls exactly the slice it needs.
 

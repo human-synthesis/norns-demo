@@ -6,6 +6,7 @@ import { notes } from '$lib/norns/notes/server/public'
 // picker never needs the whole table in the page. Small responses ship as
 // plain JSON automatically (TRON only pays off above ~1 KB).
 export GET := route
+	public: true
 	query: listQuery { pageSize: 20, maxPageSize: 50 }
 	handler: async ({ query, container }) =>
 		data: await notes(container).search query.q, query.pageSize

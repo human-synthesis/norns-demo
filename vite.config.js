@@ -4,7 +4,7 @@ import { sveltekit } from '@sveltejs/kit/vite';
 import adapter from '@sveltejs/adapter-cloudflare';
 import tailwindcss from '@tailwindcss/vite';
 import { nornsAutoImport } from '@human-synthesis/norns/auto-import';
-import { nornsConfig } from '@human-synthesis/norns/config';
+import { nornsConfig, nornsCsp } from '@human-synthesis/norns/config';
 import { nornsPreprocess } from '@human-synthesis/norns/preprocess';
 import { nornsCivetPlugin, pugTailwindExtract } from '@human-synthesis/norns/vite';
 import { presetUI } from '@human-synthesis/norns-ui/auto-import';
@@ -48,6 +48,8 @@ export default defineConfig({
 				// Cloudflare Workers + D1 (see wrangler.toml). In dev the adapter's
 				// platform proxy backs `cloudflare:workers`, so `env.DB` resolves to
 				// a local D1 under .wrangler/state/.
+				// The component gallery shows images, sound and video from other sites.
+				csp: nornsCsp({ 'img-src': ['https:'], 'media-src': ['https:'] }),
 				adapter: adapter()
 			})
 		)
@@ -58,8 +60,7 @@ export default defineConfig({
 	// "Could not get the request store" — two kit instances, two
 	// AsyncLocalStorage worlds. Bundling norns through Vite dedupes its kit
 	// imports onto the app's single copy.
-	// Accept reverse-proxied Host headers in dev (norns lint: vite/allowed-hosts).
-	server: { allowedHosts: true },
+	// Dev behind a proxy: put its host names in .env.local, NORNS_ALLOWED_HOSTS=dev.example.com
 	define: { __NORNS_UI_VERSION__: JSON.stringify(uiVersion) },
 	resolve: { dedupe: ['@sveltejs/kit'] },
 	ssr: { noExternal: ['@human-synthesis/norns'] }

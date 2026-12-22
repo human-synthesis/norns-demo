@@ -3,11 +3,11 @@ section.animate-in.space-y-3
 	h1.text-4xl.font-bold.tracking-tight.leading-none
 		| Notes
 	p.max-w-prose.leading-relaxed(class="text-fg-muted")
-		| SQLite-backed CRUD with SvelteKit form
+		| SQLite-backed CRUD with SvelteKit form 
 		code actions
-		| and SSR
+		|  and SSR 
 		code load
-		| — no client-side fetch.
+		|  — no client-side fetch.
 
 section.animate-in-delayed.pt-8.space-y-6
 	Form(action="?/create" form!="{form}")

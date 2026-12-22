@@ -10,21 +10,21 @@ section.animate-in-delayed.pt-12.space-y-5
 			span.feature-bullet ✦
 			div(class="text-fg leading-relaxed")
 				strong Civet everywhere
-				| .  Write
+				| .  Write 
 				code count .= $state 0
 				| ; reactivity just works. Civet's TypeScript-aware compiler emits ESM-correct output, so runes work without preprocessor magic.
 		li.flex.gap-3
 			span.feature-bullet ✦
 			div(class="text-fg leading-relaxed")
 				strong Pug as the default markup
-				| .  Concise, indented, no closing tags. Use
+				| .  Concise, indented, no closing tags. Use 
 				code .n
 				|  files for zero boilerplate.
 		li.flex.gap-3
 			span.feature-bullet ✦
 			div(class="text-fg leading-relaxed")
 				strong All of SvelteKit
-				| .  File-based routing,
+				| .  File-based routing, 
 				code +page.c
 				|  loaders, layouts, adapters — nothing relearned.
 		li.flex.gap-3

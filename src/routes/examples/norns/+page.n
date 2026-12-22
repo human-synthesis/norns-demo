@@ -3,9 +3,9 @@ section.animate-in.space-y-4
 	h1.text-5xl.font-bold.tracking-tight.leading-none
 		| Norns
 	p.text-lg.max-w-prose.leading-relaxed(class="text-fg-muted")
-		| Apps using Norns conventions — Pug + Civet in
+		| Apps using Norns conventions — Pug + Civet in 
 		code .n
-		| files, with feature folders factored into
+		|  files, with feature folders factored into 
 		code $lib
 		| .
 

@@ -4,13 +4,13 @@ section.animate-in.space-y-3
 		| Columnar stats
 	p.max-w-prose.leading-relaxed(class="text-fg-muted")
 		code GET /api/notes/stats
-		| is a purely numeric table (notes per day, characters per day). Served with
+		|  is a purely numeric table (notes per day, characters per day). Served with 
 		code tronSerializer(columnar: true)
-		| and read with
+		|  and read with 
 		code api.tape()
-		| , it lands in one
+		| , it lands in one 
 		code Float64Array
-		| — no row objects, roughly 3× faster than JSON.parse — and the route caches the encoded body at the edge for 30 s.
+		|  — no row objects, roughly 3× faster than JSON.parse — and the route caches the encoded body at the edge for 30 s.
 
 section.animate-in-delayed.pt-8.space-y-4
 	.flex.flex-wrap.items-center.gap-3
@@ -46,23 +46,23 @@ section.pt-10.space-y-2
 	h2.text-lg.font-semibold What to look at
 	ul.list-disc.pl-5.space-y-1.text-sm(class="text-fg-muted")
 		li
-			| The response body is
+			| The response body is 
 			code class C0: day,count,chars
-			| followed by
+			|  followed by 
 			code C0(20321,7,412)
-			| rows — the shape the WASM scanner validates and reads directly.
+			|  rows — the shape the WASM scanner validates and reads directly.
 		li
-			| Reload within 30 s: the response header
+			| Reload within 30 s: the response header 
 			code x-norns-cache
-			| flips to
+			|  flips to 
 			code hit
-			| on a deployed Worker (the dev platform proxy's Cache API is a no-op, so locally it stays
+			|  on a deployed Worker (the dev platform proxy's Cache API is a no-op, so locally it stays 
 			code miss
 			| ), and browsers revalidate with the ETag.
 		li
-			| Without WASM (strict CSP) or when the server answered JSON, the same call still returns the same
+			| Without WASM (strict CSP) or when the server answered JSON, the same call still returns the same 
 			code fields / rows / cols / tape
-			| shape.
+			|  shape.
 
 <script>
 	import { wasmAvailable } from '@human-synthesis/norns-tron'

@@ -18,6 +18,7 @@ import { createNoteSchema, noteWire, noteSortKeys } from '$lib/norns/notes/share
 //   api := createApi { schemas: [noteWire] }
 //   { data, total } := await api.get '/api/notes?page=2&sort=title'
 export GET := route
+	public: true
 	query: listQuery { sort: [...noteSortKeys], defaultSort: 'updated_at', defaultDir: 'desc', pageSize: 25, maxPageSize: 200 }
 	serializer: tronSerializer({ schema: noteWire })
 	handler: async ({ query, container }) =>
@@ -29,6 +30,7 @@ export GET := route
 // failure is a 400 whose body carries `issues`, which norns-ui's Form maps
 // onto the matching <Field name="…">.
 export POST := route
+	public: true
 	input: createNoteSchema
 	handler: async ({ input, container }) =>
 		id: await notes(container).create input

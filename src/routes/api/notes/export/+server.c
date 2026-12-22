@@ -14,6 +14,7 @@ import { notes } from '$lib/norns/notes/server/public'
 // Cached for a minute per Accept variant (JSON and TRON are separate
 // entries); repeat calls answer from the edge cache or with a 304.
 export GET := route
+	public: true
 	serializer: tronSerializer()
 	cache: { ttl: 60 }
 	handler: async ({ container }) =>

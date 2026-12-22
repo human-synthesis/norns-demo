@@ -3,7 +3,7 @@ section.animate-in.space-y-3
 	h1.text-4xl.font-bold.tracking-tight.leading-none
 		span.gradient-text Tic Tac Toe
 	p.text-neutral-600.max-w-prose.leading-relaxed
-		| Click a cell to play. Switch between two players or take on the computer. State lives in Svelte stores written in
+		| Click a cell to play. Switch between two players or take on the computer. State lives in Svelte stores written in 
 		code .c
 		| ; the AI is a small heuristic in the same module.
 
