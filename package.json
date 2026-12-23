@@ -23,7 +23,7 @@
     "@human-synthesis/norns-core": "^0.0.14",
     "@human-synthesis/norns-ui": "^0.0.21",
     "@sveltejs/adapter-cloudflare": "^9.1.0",
-    "@sveltejs/kit": "^3.6.0",
+    "@sveltejs/kit": "^3.7.0",
     "@sveltejs/vite-plugin-svelte": "^7.4.0",
     "@tailwindcss/vite": "^4.3.5",
     "playwright": "^1.66.1",
